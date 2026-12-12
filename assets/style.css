@@ -122,3 +122,6 @@ h1{font-size:clamp(2.8rem,8.5vw,5.8rem);line-height:1;font-weight:800;letter-spa
 .shop{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .prod{display:flex;flex-direction:column;gap:8px;padding:26px}.prod p{color:var(--g);font-size:14px}.prod .price{color:var(--t);font-size:2rem;font-weight:800}.prod .btn{margin-top:14px}
 @media(max-width:860px){.shop{grid-template-columns:1fr}}
+
+.plist,.rules{color:var(--g);font-size:14px}.plist{list-style:none;padding:0}.plist li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}.plist b{color:var(--t)}.plist+.btn{margin-top:14px}.prod .btn+.btn{margin-top:0}.rules{padding-left:18px;line-height:1.8}
+@media(max-width:860px){.bnav a{padding:8px 2px;min-width:0}}

@@ -30,7 +30,7 @@ const nav=$('#nav'),top=$('#top'),secs=$$('main section'),navLinks=$$('.links a,
 const onScroll=()=>{nav.classList.toggle('sc',scrollY>20);top.classList.toggle('show',scrollY>600)};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 top.onclick=()=>scrollTo({top:0});
-const VIEWS=['home','projects','community','about','contact'],TITLES={home:'HANZPIW OFFICIAL — Welcome to My Digital World',projects:'Projects — HANZPIW OFFICIAL',community:'Community — HANZPIW OFFICIAL',about:'About — HANZPIW OFFICIAL',contact:'Contact — HANZPIW OFFICIAL'};
+const VIEWS=['home','projects','produk','community','about','contact'],TITLES={home:'HANZPIW OFFICIAL — Welcome to My Digital World',projects:'Projects — HANZPIW OFFICIAL',produk:'Produk — HANZPIW OFFICIAL',community:'Community — HANZPIW OFFICIAL',about:'About — HANZPIW OFFICIAL',contact:'Contact — HANZPIW OFFICIAL'};
 secs.forEach(s=>s.classList.add('view'));
 const route=()=>{let id=location.hash.slice(1);if(id==='updates')id='community';if(!VIEWS.includes(id))id='home';
 secs.forEach(s=>s.classList.toggle('active',s.id===id));
