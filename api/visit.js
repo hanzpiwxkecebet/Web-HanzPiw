@@ -10,7 +10,7 @@ const pick = (...suffixes) => {
 let client;
 const getClient = async (url) => {
   if (client && client.isOpen) return client;
-  client = createClient({ url, socket: { connectTimeout: 5000 } });
+  client = createClient({ url, socket: { connectTimeout: 5000, reconnectStrategy: false } });
   client.on('error', () => {});
   await client.connect();
   return client;
@@ -23,6 +23,7 @@ module.exports = async (req, res) => {
     const restToken = pick('UPSTASH_REDIS_REST_TOKEN', 'KV_REST_API_TOKEN');
     if (restUrl && restToken) {
       const r = await fetch(`${restUrl}/${incr ? 'incr' : 'get'}/${KEY}`, { headers: { Authorization: `Bearer ${restToken}` } });
+      if (!r.ok) throw new Error('upstash ' + r.status);
       const j = await r.json();
       return res.status(200).json({ count: Number(j.result) || 0 });
     }

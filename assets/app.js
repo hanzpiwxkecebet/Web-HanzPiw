@@ -52,8 +52,8 @@ try{const r=await fetch('/api/visit',{method:first?'POST':'GET'});if(!r.ok)throw
 
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // cursor (desktop only)
-if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){const c=$('#cur');c.classList.add('on');let x=0,y=0,cx=0,cy=0;
-addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY},{passive:true});
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){const c=$('#cur');let x=0,y=0,cx=0,cy=0;
+addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;c.classList.add('on')},{passive:true});
 (function l(){cx+=(x-cx)*.2;cy+=(y-cy)*.2;c.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(l)})();
 document.addEventListener('mouseover',e=>c.classList.toggle('hv',!!e.target.closest('a,button')))}
 
